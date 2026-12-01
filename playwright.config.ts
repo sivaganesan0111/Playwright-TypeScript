@@ -61,6 +61,10 @@ export default defineConfig({
         {
             name: 'amazon',
             testDir: './tests/amazon'
+        },
+        {
+            name: 'flipkart',
+            testDir: './tests/flipkart'
         }
     ]
 

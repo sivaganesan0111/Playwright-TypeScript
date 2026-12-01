@@ -1,0 +1,36 @@
+import { test } from '@playwright/test';
+import { FlipkartHomePage } from '../../pages/flipkart/FlipkartHomePage';
+import { FlipkartSearchProduct } from '../../pages/flipkart/FlipkartSearchProduct';
+import { FlipkartAddToCart } from '../../pages/flipkart/FlipkartAddToCart';
+
+test('Search product and add to cart in Flipkart', async ({ page, context }) => {
+
+    // Step 1: Open Flipkart homepage
+    const homePage = new FlipkartHomePage(
+        page,
+        'https://www.flipkart.com/'
+    );
+
+    await homePage.navigateURL();
+    await homePage.closeLoginPopup();
+
+    // Step 2: Search for a product
+    const searchProductFlipkart = new FlipkartSearchProduct(page);
+
+    await searchProductFlipkart.searchProduct('samsung s26 ultra 5g');
+    await searchProductFlipkart.clickProduct();
+
+    // Step 3: Capture the newly opened product tab
+    // Put the actual product-click action inside Promise.all.
+    const [newPage] = await Promise.all([
+        context.waitForEvent('page'),
+    ]);
+
+    await newPage.waitForLoadState();
+
+    const addToCartFlipkart = new FlipkartAddToCart(newPage);
+
+    await addToCartFlipkart.clickAddToCartButton();
+    await addToCartFlipkart.clickCartButton();
+    await addToCartFlipkart.verifyPlaceOrderButton();
+});
