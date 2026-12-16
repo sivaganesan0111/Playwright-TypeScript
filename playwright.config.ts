@@ -56,7 +56,8 @@ export default defineConfig({
     projects: [
         {
             name: 'orangehrm',
-            testDir: './tests/orangehrm'
+            testDir: './tests',
+            testMatch: ['orangehrm/**/*.spec.ts', 'Recruitment_AddCandidate.spec.ts']
         },
         {
             name: 'amazon',

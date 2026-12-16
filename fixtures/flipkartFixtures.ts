@@ -1,14 +1,24 @@
 import { test as base, expect } from '@playwright/test';
+import { FlipkartProductPage } from '../pages/flipkart/FlipkartProductPage';
+import { FlipkartStoragePage } from '../pages/flipkart/FlipkartStoragePage';
 import { ScreenshotUtil } from '../utils/ScreenshotUtil';
 import { TestLogger } from '../utils/TestLogger';
 
 type FlipkartFixtures = {
     testLogger: TestLogger;
+    flipkartStoragePage: FlipkartStoragePage;
+    flipkartProductPage: FlipkartProductPage;
 };
 
 export const test = base.extend<FlipkartFixtures>({
     testLogger: async ({ }, use, testInfo) => {
         await use(new TestLogger(testInfo));
+    },
+    flipkartStoragePage: async ({ page }, use) => {
+        await use(new FlipkartStoragePage(page));
+    },
+    flipkartProductPage: async ({ page }, use) => {
+        await use(new FlipkartProductPage(page));
     }
 });
 

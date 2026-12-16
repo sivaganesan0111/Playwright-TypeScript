@@ -34,4 +34,12 @@ export class FlipkartHomePage {
 
         await expect(this.validateForYouSection).toBeVisible();
     }
+
+    // Open a top-level category tile, then a sub-category tile on that category page
+    async navigateToCategory(category: string, subCategory: string): Promise<void> {
+
+        await this.page.getByText(category, { exact: true }).first().click();
+
+        await this.page.getByText(subCategory, { exact: true }).first().click();
+    }
 }

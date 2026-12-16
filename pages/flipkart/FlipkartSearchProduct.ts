@@ -32,10 +32,10 @@ export class FlipkartSearchProduct {
         await this.searchResults.click();
     }
 
-    async clickProduct(): Promise<void> {
+  async clickProduct(): Promise<void> {
 
-        await expect(this.firstProduct).toBeVisible();
+    await expect(this.firstProduct).toBeVisible();
 
-        await this.firstProduct.click();
-    }
+    await this.firstProduct.click();
+}
 }
