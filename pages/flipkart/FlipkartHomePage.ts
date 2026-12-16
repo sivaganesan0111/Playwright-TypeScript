@@ -38,8 +38,22 @@ export class FlipkartHomePage {
     // Open a top-level category tile, then a sub-category tile on that category page
     async navigateToCategory(category: string, subCategory: string): Promise<void> {
 
+        const startUrl = this.page.url();
+
         await this.page.getByText(category, { exact: true }).first().click();
 
-        await this.page.getByText(subCategory, { exact: true }).first().click();
+        // The category page is a client-side route: wait until it is active
+        // before looking for its sub-category tiles.
+        await this.page.waitForURL(url => url.href !== startUrl);
+
+        // Target the sub-category link itself rather than a bare text node: the page
+        // re-renders its tiles while loading, and a role locator re-resolves after that.
+        const subCategoryLink = this.page
+            .getByRole('link', { name: subCategory, exact: true })
+            .first();
+
+        await expect(subCategoryLink).toBeVisible();
+
+        await subCategoryLink.click();
     }
 }
