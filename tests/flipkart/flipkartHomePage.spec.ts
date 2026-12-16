@@ -18,12 +18,11 @@ test('Search product and add to cart in Flipkart', async ({ page, context }) => 
     const searchProductFlipkart = new FlipkartSearchProduct(page);
 
     await searchProductFlipkart.searchProduct('samsung s26 ultra 5g');
-    await searchProductFlipkart.clickProduct();
-
     // Step 3: Capture the newly opened product tab
-    // Put the actual product-click action inside Promise.all.
+    // The product-click action is inside Promise.all so the popup event is not missed.
     const [newPage] = await Promise.all([
         context.waitForEvent('page'),
+        searchProductFlipkart.clickProduct(),
     ]);
 
     await newPage.waitForLoadState();

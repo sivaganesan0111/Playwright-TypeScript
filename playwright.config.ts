@@ -36,8 +36,10 @@ export default defineConfig({
         // Headed locally, headless in CI
         headless: !!process.env.CI,
 
-        // Use actual browser window size
-        viewport: null,
+        // Headed: use the actual (maximized) window size.
+        // Headless: --start-maximized has no effect and the default window is ~800x500,
+        // which switches responsive sites (e.g. OrangeHRM) into their mobile layout.
+        viewport: process.env.CI ? { width: 1920, height: 1080 } : null,
 
         // Start Chrome maximized
         launchOptions: {

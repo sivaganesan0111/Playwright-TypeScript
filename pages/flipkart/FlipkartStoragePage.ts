@@ -6,17 +6,18 @@ export class FlipkartStoragePage {
 
     constructor(private readonly page: Page) {}
 
-    // Flipkart serves images from rotating CDN hosts (rukminim1, rukminim2, ...),
-    // so match on the stable image path instead of the full src.
-    productImage(imageSrc: string): Locator {
+    // Storage page tiles are image-only promo cards whose image URLs rotate,
+    // so locate the product by its stable Flipkart product id in the link (/p/<id>).
+    productLink(productId: string): Locator {
 
-        const imagePath = new URL(imageSrc).pathname;
-
-        return this.page.locator(`img[src*="${imagePath}"]`).first();
+        return this.page
+            .locator(`a[href*="/p/${productId}"]`)
+            .filter({ visible: true })
+            .first();
     }
 
-    async selectProductByImage(imageSrc: string): Promise<void> {
+    async selectProduct(productId: string): Promise<void> {
 
-        await this.productImage(imageSrc).click();
+        await this.productLink(productId).click();
     }
 }

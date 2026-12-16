@@ -25,11 +25,22 @@ export class FlipkartSearchProduct {
 
     async searchProduct(searchTerm: string): Promise<void> {
 
+        // The suggestion list is re-rendered per autosuggest response (an empty-query
+        // call on focus, then one for the typed text), so wait for the final one.
+        const suggestionsForTerm = this.page.waitForResponse(response =>
+            response.url().includes('/discover/autosuggest') &&
+            response.request().postDataJSON()?.query === searchTerm
+        );
+
         await this.searchBox.fill(searchTerm);
+
+        await suggestionsForTerm;
 
         await expect(this.searchResults).toBeVisible();
 
         await this.searchResults.click();
+
+        await this.page.waitForURL(/\/search\?q=/);
     }
 
   async clickProduct(): Promise<void> {

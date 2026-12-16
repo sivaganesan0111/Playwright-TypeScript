@@ -2,8 +2,8 @@ import { test, expect } from '../../fixtures/flipkartFixtures';
 import { FlipkartHomePage } from '../../pages/flipkart/FlipkartHomePage';
 import { ScreenshotUtil } from '../../utils/ScreenshotUtil';
 
-const productImageSrc =
-    'https://rukminim2.flixcart.com/fk-p-flap/350/530/image/de0748887a19e455.png?q=80';
+// Seagate Expansion Portable 2 TB External Hard Disk Drive (HDD)
+const productId = 'itmcefa901213e7c';
 
 // Stops at the checkout page: never logs in, enters an address or pays.
 test('Checkout for Storage Device', async ({
@@ -36,12 +36,13 @@ test('Checkout for Storage Device', async ({
     );
 
     await testLogger.step(
-        '03 - Select product by image',
+        '03 - Select Seagate Expansion 2 TB by product id',
         'Product page opens with a Buy now button.',
         async () => {
-            await expect(flipkartStoragePage.productImage(productImageSrc)).toBeVisible();
-            await flipkartStoragePage.selectProductByImage(productImageSrc);
+            await expect(flipkartStoragePage.productLink(productId)).toBeVisible();
+            await flipkartStoragePage.selectProduct(productId);
             await expect(page).toHaveURL(flipkartProductPage.productUrlPattern);
+            await expect(page).toHaveURL(new RegExp(productId));
             await expect(flipkartProductPage.buyNowButton).toBeVisible();
             return `Product page opened: ${page.url()}`;
         }
