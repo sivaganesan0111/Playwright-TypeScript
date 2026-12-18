@@ -1,4 +1,5 @@
 import { test as base, expect } from '@playwright/test';
+import { FlipkartProductListingPage } from '../pages/flipkart/FlipkartProductListingPage';
 import { FlipkartProductPage } from '../pages/flipkart/FlipkartProductPage';
 import { FlipkartStoragePage } from '../pages/flipkart/FlipkartStoragePage';
 import { ScreenshotUtil } from '../utils/ScreenshotUtil';
@@ -8,6 +9,7 @@ type FlipkartFixtures = {
     testLogger: TestLogger;
     flipkartStoragePage: FlipkartStoragePage;
     flipkartProductPage: FlipkartProductPage;
+    flipkartProductListingPage: FlipkartProductListingPage;
 };
 
 export const test = base.extend<FlipkartFixtures>({
@@ -19,6 +21,9 @@ export const test = base.extend<FlipkartFixtures>({
     },
     flipkartProductPage: async ({ page }, use) => {
         await use(new FlipkartProductPage(page));
+    },
+    flipkartProductListingPage: async ({ page }, use) => {
+        await use(new FlipkartProductListingPage(page));
     }
 });
 

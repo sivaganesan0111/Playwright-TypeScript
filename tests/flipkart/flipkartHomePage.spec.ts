@@ -17,12 +17,13 @@ test('Search product and add to cart in Flipkart', async ({ page, context }) => 
     // Step 2: Search for a product
     const searchProductFlipkart = new FlipkartSearchProduct(page);
 
-    await searchProductFlipkart.searchProduct('samsung s26 ultra 5g');
-    // Step 3: Capture the newly opened product tab
+    await searchProductFlipkart.searchProduct('samsung galaxy s26 ultra 5g');
+
+    // Step 3: Select the exact variant and capture the newly opened product tab
     // The product-click action is inside Promise.all so the popup event is not missed.
     const [newPage] = await Promise.all([
         context.waitForEvent('page'),
-        searchProductFlipkart.clickProduct(),
+        searchProductFlipkart.clickProduct('Samsung Galaxy S26 Ultra 5G (White, 256 GB)'),
     ]);
 
     await newPage.waitForLoadState();
